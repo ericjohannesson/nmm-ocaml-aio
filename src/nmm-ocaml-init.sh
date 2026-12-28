@@ -164,26 +164,11 @@ echo \
   inputs = {
     nixpkgs.url = \"github:nixos/nixpkgs/nixos-26.05\";
 
-    nmm-ocaml = {
-      url = \"github:ericjohannesson/nmm-ocaml\";
+    nmm-ocaml-utils = {
+      url = \"github:ericjohannesson/nmm-ocaml-utils\";
       inputs.nixpkgs.follows = \"nixpkgs\";
     };
 
-    insert-links-and-images = {
-      url = \"github:ericjohannesson/insert-links-and-images\";
-      inputs.nixpkgs.follows = \"nixpkgs\";
-    };
-
-    iosevka-custom = {
-      url = \"github:ericjohannesson/iosevka-custom-fixed-sans-extended\";
-      inputs.nixpkgs.follows = \"nixpkgs\";
-    };
-
-    make-subset-font-css = {
-      url = \"github:ericjohannesson/make-subset-font-css\";
-      inputs.nixpkgs.follows = \"nixpkgs\";
-      inputs.iosevka-custom.follows = \"iosevka-custom\";
-    };
   };
 
   outputs = inputs: {
@@ -208,11 +193,7 @@ in
 
 pkgs.mkShell {
   packages = [
-    flakes.nmm-ocaml
-    flakes.insert-links-and-images
-    flakes.iosevka-custom
-    flakes.make-subset-font-css
-    pkgs.ungoogled-chromium
+    flakes.nmm-ocaml-utils
   ];
   shellHook = ''
     export PS1=\"($name-shell) \$PS1\";
@@ -228,7 +209,7 @@ To get started with the project, first run
 \`\`\`
 nix develop
 \`\`\`
-This will create shell where you can run
+This will create a shell where you can run
 \`\`\`
 make [<target>]
 \`\`\`
