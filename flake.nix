@@ -1,6 +1,6 @@
 
 {
-  description = "A toolkit for producing documents with nmm-ocaml";
+  description = "nmm-ocaml all-in-one";
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
@@ -43,7 +43,7 @@
   {
     packages = builtins.mapAttrs (system: pkgs: {
       default = pkgs.symlinkJoin {
-        name = "nmm-ocaml-utils";
+        name = "nmm-ocaml-aio";
         paths = with mypkgs.${system}; [
           gnumake
           chromium

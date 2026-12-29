@@ -164,8 +164,8 @@ echo \
   inputs = {
     nixpkgs.url = \"github:nixos/nixpkgs/nixos-26.05\";
 
-    nmm-ocaml-utils = {
-      url = \"github:ericjohannesson/nmm-ocaml-utils\";
+    nmm-ocaml-aio = {
+      url = \"github:ericjohannesson/nmm-ocaml-aio\";
       inputs.nixpkgs.follows = \"nixpkgs\";
     };
 
@@ -193,7 +193,7 @@ in
 
 pkgs.mkShell {
   packages = [
-    flakes.nmm-ocaml-utils
+    flakes.nmm-ocaml-aio
   ];
   shellHook = ''
     export PS1=\"($name-shell) \$PS1\";

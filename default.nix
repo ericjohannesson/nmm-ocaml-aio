@@ -2,7 +2,7 @@
 
 pkgs.stdenv.mkDerivation {
 
-  pname = "nmm-ocaml-utils";
+  pname = "nmm-ocaml-aio";
 
   version = "0";
 
